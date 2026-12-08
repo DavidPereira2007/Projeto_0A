@@ -1,20 +1,11 @@
-using HandlerJson;
 public class RepositoryService
 {
-    private readonly string _filePath;
-
-    public RepositoryService(string filePath)
+    private readonly IRepository<User> _repository;
+    public RepositoryService(IRepository<User> repository)
     {
-        _filePath = filePath;
-    }
+        _repository = repository;
+    }   
 
-    public void SaveData<T>(T data)
-    {
-        JsonService.Save(_filePath, data);
-    }
-
-    public T? LoadData<T>()
-    {
-        return JsonService.Read<T>(_filePath);
-    }
+    // Methods
+    
 }
