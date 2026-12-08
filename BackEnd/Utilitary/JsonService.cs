@@ -1,6 +1,11 @@
 using System;
 using System.Text.Json;
 
+// <summary>
+// The JsonService class provides methods for saving and reading data in JSON format.
+// Sistema antigo que venho utilizando, a sua função de Load depende de especificar o tipo de dado que você quer ler, então é necessário passar o tipo de dado como parâmetro para a função Read.
+// </summary>
+
 namespace HandlerJson
 {
     public static class JsonService
