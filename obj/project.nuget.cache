@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "eq/kKBmNO5Q=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\david\\source\\repos\\DavidPereira2007\\Projeto_0A\\Projeto_0A.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\david\\.nuget\\packages\\system.commandline\\3.0.0\\system.commandline.3.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
