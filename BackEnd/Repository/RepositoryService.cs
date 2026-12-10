@@ -4,6 +4,8 @@
 // suas funções estão sincronas apenas, para uma melhor performance e para não travar a aplicação, futuramente será implementado funções assincronas.
 // </summary>
 
+namespace BackEnd.Repository;
+
 public class RepositoryService
 {
     private readonly IRepository<User> _repository;
