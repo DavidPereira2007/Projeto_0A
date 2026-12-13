@@ -13,51 +13,56 @@ public class StudyService
     // STUDY METHODS
     public void Create_Study(Study study)
     {
-        // Validations
+        List<Study> studies = _repository.GetAllStudies();
+        if (studies != null) // Valida se lista existe
+        {
+            Study? studyname = studies.Find(e => e.Name == study.Name);
 
-        // Call Repository
-        _repository.CreateStudy(study);
+            if (studyname == null) // Valida se existe um study com esse nome
+            {
+                // Não existe um study com esse nome
+                // Call Repository
+                _repository.CreateStudy(study);
+            }
+        }
+        
+        
     }
 
     public void Delete_Study(Study study)
     {
-        // Validations
+        List<Study> studies = _repository.GetAllStudies();
+        if (studies != null) // Valida se lista existe
+        {
+            Study? studyname = studies.Find(e => e.Name == study.Name);
 
-        // Call Repository
-        _repository.DeleteStudy(study);
+            if (studyname != null) // Valida se existe um study com esse nome
+            {
+                // existe, pode deletar
+                // Call Repository
+                _repository.DeleteStudy(study);
+            }
+        }
+
+
+        
     }
 
     public void Modify_Study(Study oldStudy, Study newStudy)
     {
-        // Validations
+        List<Study> studies = _repository.GetAllStudies();
+        if (studies != null) // Valida se lista existe
+        {
+            Study? studyname = studies.Find(e => e.Name == oldStudy.Name);
 
-        // Call Repository
-        _repository.ModifyStudy(oldStudy, newStudy);
-    }
-
-    // TOPICS METHOD
-    public void Create_Topic(Study study, Topic topic)
-    {
-        // Validations
-
-        // Call Repository
-        _repository.CreateTopic(study, topic);
-    }
-
-    public void Delete_Topic(Study study, Topic topic)
-    {
-        // Validations
-
-        // Call Repository
-        _repository.DeleteTopic(study, topic);
-    }
-
-    public void Modify_Topic(Study study, Topic oldtopic, Topic newtopic)
-    {
-        // Validations
-
-        // Call Repository
-        _repository.ModifyTopic(study, oldtopic, newtopic);
+            if (studyname != null) // Valida se existe um study com esse nome
+            {
+                // existe, pode modificar
+                // Call Repository
+                 _repository.ModifyStudy(oldStudy, newStudy);
+            }
+        }
+       
     }
 
 }
