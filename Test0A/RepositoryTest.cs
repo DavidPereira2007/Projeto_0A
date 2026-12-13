@@ -35,10 +35,8 @@ public class RepositoryTest : IDisposable
     {
         var study = new Study
         {
-            Id = 1,
             Name = "Mathematics",
             Description = "Algebra",
-            StudyTime = DateTime.UtcNow
         };
 
         _service.CreateStudy(study);
@@ -52,10 +50,8 @@ public class RepositoryTest : IDisposable
     {
         var study = new Study
         {
-            Id = 1,
             Name = "Mathematics",
             Description = "Algebra",
-            StudyTime = DateTime.UtcNow
         };
 
         _service.CreateStudy(study);
@@ -69,20 +65,16 @@ public class RepositoryTest : IDisposable
     {
         var oldStudy = new Study
         {
-            Id = 1,
             Name = "Mathematics",
             Description = "Algebra",
-            StudyTime = DateTime.UtcNow
         };
 
         _service.CreateStudy(oldStudy);
 
         var newStudy = new Study
         {
-            Id = 1,
             Name = "Mathematics",
             Description = "Geometry",
-            StudyTime = DateTime.UtcNow.AddDays(1)
         };
 
         var modifiedStudy = _service.ModifyStudy(oldStudy, newStudy);
@@ -98,17 +90,14 @@ public class RepositoryTest : IDisposable
     {
         var study = new Study
         {
-            Id = 1,
             Name = "Mathematics",
             Description = "Algebra",
-            StudyTime = DateTime.UtcNow
         };
 
         _service.CreateStudy(study);
 
         var topic = new Topic
         {
-            Id = 1,
             Name = "Equations",
             Description = "First-degree equations"
         };
@@ -126,15 +115,12 @@ public class RepositoryTest : IDisposable
     {
         var nonExistentStudy = new Study
         {
-            Id = 999,
             Name = "NonExistent",
             Description = "This study does not exist",
-            StudyTime = DateTime.UtcNow
         };
 
         var topic = new Topic
         {
-            Id = 1,
             Name = "Equations",
             Description = "First-degree equations"
         };
@@ -147,8 +133,8 @@ public class RepositoryTest : IDisposable
     [Fact]
     public void DeleteTopic_ShouldRemoveTopicFromStudy()
     {
-        var study = new Study { Id = 1, Name = "Mathematics" };
-        var topic = new Topic { Id = 1, Name = "Equations" };
+        var study = new Study { Name = "Mathematics" };
+        var topic = new Topic { Name = "Equations" };
         _service.CreateStudy(study);
         _service.CreateTopic(study, topic);
 
@@ -160,9 +146,9 @@ public class RepositoryTest : IDisposable
     [Fact]
     public void ModifyTopic_ShouldUpdateTopicInStudy()
     {
-        var study = new Study { Id = 1, Name = "Mathematics" };
-        var oldTopic = new Topic { Id = 1, Name = "Equations" };
-        var newTopic = new Topic { Id = 1, Name = "Linear equations" };
+        var study = new Study { Name = "Mathematics" };
+        var oldTopic = new Topic { Name = "Equations" };
+        var newTopic = new Topic { Name = "Linear equations" };
         _service.CreateStudy(study);
         _service.CreateTopic(study, oldTopic);
 
