@@ -8,58 +8,94 @@
     ".NETCoreApp,Version=v10.0": {
       "Projeto_0A/1.0.0": {
         "dependencies": {
+          "Microsoft.Extensions.DependencyInjection": "10.0.13",
           "System.CommandLine": "3.0.0"
         },
         "runtime": {
           "Projeto_0A.dll": {}
         }
       },
+      "Microsoft.Extensions.DependencyInjection/10.0.13": {
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.13"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.DependencyInjection.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1326.50504",
+            "localPath": "Microsoft.Extensions.DependencyInjection.dll"
+          }
+        }
+      },
+      "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.13": {
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1326.50504",
+            "localPath": "Microsoft.Extensions.DependencyInjection.Abstractions.dll"
+          }
+        }
+      },
       "System.CommandLine/3.0.0": {
         "runtime": {
           "lib/net10.0/System.CommandLine.dll": {
             "assemblyVersion": "3.0.0.0",
-            "fileVersion": "3.0.26.53018"
+            "fileVersion": "3.0.26.53018",
+            "localPath": "System.CommandLine.dll"
           }
         },
         "resources": {
           "lib/net10.0/cs/System.CommandLine.resources.dll": {
-            "locale": "cs"
+            "locale": "cs",
+            "localPath": "cs/System.CommandLine.resources.dll"
           },
           "lib/net10.0/de/System.CommandLine.resources.dll": {
-            "locale": "de"
+            "locale": "de",
+            "localPath": "de/System.CommandLine.resources.dll"
           },
           "lib/net10.0/es/System.CommandLine.resources.dll": {
-            "locale": "es"
+            "locale": "es",
+            "localPath": "es/System.CommandLine.resources.dll"
           },
           "lib/net10.0/fr/System.CommandLine.resources.dll": {
-            "locale": "fr"
+            "locale": "fr",
+            "localPath": "fr/System.CommandLine.resources.dll"
           },
           "lib/net10.0/it/System.CommandLine.resources.dll": {
-            "locale": "it"
+            "locale": "it",
+            "localPath": "it/System.CommandLine.resources.dll"
           },
           "lib/net10.0/ja/System.CommandLine.resources.dll": {
-            "locale": "ja"
+            "locale": "ja",
+            "localPath": "ja/System.CommandLine.resources.dll"
           },
           "lib/net10.0/ko/System.CommandLine.resources.dll": {
-            "locale": "ko"
+            "locale": "ko",
+            "localPath": "ko/System.CommandLine.resources.dll"
           },
           "lib/net10.0/pl/System.CommandLine.resources.dll": {
-            "locale": "pl"
+            "locale": "pl",
+            "localPath": "pl/System.CommandLine.resources.dll"
           },
           "lib/net10.0/pt-BR/System.CommandLine.resources.dll": {
-            "locale": "pt-BR"
+            "locale": "pt-BR",
+            "localPath": "pt-BR/System.CommandLine.resources.dll"
           },
           "lib/net10.0/ru/System.CommandLine.resources.dll": {
-            "locale": "ru"
+            "locale": "ru",
+            "localPath": "ru/System.CommandLine.resources.dll"
           },
           "lib/net10.0/tr/System.CommandLine.resources.dll": {
-            "locale": "tr"
+            "locale": "tr",
+            "localPath": "tr/System.CommandLine.resources.dll"
           },
           "lib/net10.0/zh-Hans/System.CommandLine.resources.dll": {
-            "locale": "zh-Hans"
+            "locale": "zh-Hans",
+            "localPath": "zh-Hans/System.CommandLine.resources.dll"
           },
           "lib/net10.0/zh-Hant/System.CommandLine.resources.dll": {
-            "locale": "zh-Hant"
+            "locale": "zh-Hant",
+            "localPath": "zh-Hant/System.CommandLine.resources.dll"
           }
         }
       }
@@ -70,6 +106,20 @@
       "type": "project",
       "serviceable": false,
       "sha512": ""
+    },
+    "Microsoft.Extensions.DependencyInjection/10.0.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-4tnWU9vrU/A8NwYe9Z6wvieZ0EBb/uM82LAT+edNhdepOBWREZ7M7mzb941EIDPJaeOFdbVrDd5+7s9e89U6bQ==",
+      "path": "microsoft.extensions.dependencyinjection/10.0.13",
+      "hashPath": "microsoft.extensions.dependencyinjection.10.0.13.nupkg.sha512"
+    },
+    "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-G2GrGWNAPZBsii2F6AU8n+JT2tC1/I0Ml/e9ZyNCgPjf3hZqronP7o0X91aAynCmVeae8KkSIUNXXeXCNRmdVQ==",
+      "path": "microsoft.extensions.dependencyinjection.abstractions/10.0.13",
+      "hashPath": "microsoft.extensions.dependencyinjection.abstractions.10.0.13.nupkg.sha512"
     },
     "System.CommandLine/3.0.0": {
       "type": "package",

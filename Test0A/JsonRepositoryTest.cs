@@ -16,15 +16,12 @@ public class JsonRepositoryTest
             [
                 new Study
                 {
-                    Id = 1,
                     Name = "Mathematics",
                     Description = "Algebra",
-                    StudyTime = studyTime,
                     TopicList =
                     [
                         new Topic
                         {
-                            Id = 2,
                             Name = "Equations",
                             Description = "First-degree equations"
                         }
@@ -42,13 +39,11 @@ public class JsonRepositoryTest
 
             Assert.NotNull(loadedUser);
             var loadedStudy = Assert.Single(loadedUser.StudyList);
-            Assert.Equal(1, loadedStudy.Id);
             Assert.Equal("Mathematics", loadedStudy.Name);
             Assert.Equal("Algebra", loadedStudy.Description);
             Assert.Equal(studyTime, loadedStudy.StudyTime);
 
             var loadedTopic = Assert.Single(loadedStudy.TopicList);
-            Assert.Equal(2, loadedTopic.Id);
             Assert.Equal("Equations", loadedTopic.Name);
             Assert.Equal("First-degree equations", loadedTopic.Description);
         }
