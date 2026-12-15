@@ -29,6 +29,16 @@ public class StudyService
         
     }
 
+    public List<Study> GetStudies()
+    {
+        return _repository.GetAllStudies();
+    }
+
+    public Study? GetStudy(string StudyName)
+    {
+        return _repository.GetStudy(StudyName);
+    }
+
     public void Delete_Study(Study study)
     {
         List<Study> studies = _repository.GetAllStudies();
@@ -40,7 +50,7 @@ public class StudyService
             {
                 // existe, pode deletar
                 // Call Repository
-                _repository.DeleteStudy(study);
+                _repository.DeleteStudy(studyname);
             }
         }
 
@@ -59,7 +69,7 @@ public class StudyService
             {
                 // existe, pode modificar
                 // Call Repository
-                 _repository.ModifyStudy(oldStudy, newStudy);
+                 _repository.ModifyStudy(studyname, newStudy);
             }
         }
        

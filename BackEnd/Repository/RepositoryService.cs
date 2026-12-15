@@ -41,20 +41,35 @@ public class RepositoryService
         return user?.StudyList ?? new List<Study>(); // Return the user's study list or an empty list if no user data exists
     }
 
-    public Study? ModifyStudy(Study oldStudy, Study newStudy)
+    public Study? GetStudy(string Studyname)
     {
         var user = _repository.LoadData();
         if (user != null)
         {
-            int index = user.StudyList.FindIndex(existingStudy => existingStudy.Id == oldStudy.Id);
-            if (index != -1)
+            Study? existingStudy = user.StudyList.FirstOrDefault(existingStudy => existingStudy.Name == Studyname);
+            if (existingStudy != null)
             {
-                user.StudyList[index] = newStudy; // Replace the old study with the new study in the user's study list
-                _repository.SaveData(user); // Save the updated user data back to the repository
-                return newStudy; // Return the modified study
+                return existingStudy;
             }
         }
-        return null; // Return null if the old study was not found or user data does not exist
+
+        return null;
+        
+    }
+
+    public void ModifyStudy(Study oldStudy, Study newStudy)
+    {
+        var user = _repository.LoadData();
+        if (user != null)
+        {
+            // Modify oldStudy with Name and desc from the newstudy
+            oldStudy.Name = newStudy.Name;
+            oldStudy.Description = newStudy.Description;
+        
+            _repository.SaveData(user); // Save the updated user data back to the repository
+                
+        }
+        
     }
 
     // TOPICS METHODS

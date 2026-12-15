@@ -1,7 +1,8 @@
-using BackEnd.Repository;
+﻿using BackEnd.Repository;
 using BackEnd.Services;
 using Microsoft.Extensions.DependencyInjection;
 using System.CommandLine;
+using CLI.Commands;
 
 internal static class Program
 {
@@ -17,13 +18,15 @@ internal static class Program
         });
 
         var rootCommand = new RootCommand("Aplicativo de linha de comando para organizar estudos.");
-        rootCommand.SetAction(_ =>
-        {
-            Console.WriteLine("Nenhum comando foi configurado ainda. Use --help para exibir a ajuda.");
-            return 0;
-        });
 
-        return await rootCommand.Parse(args).InvokeAsync();
+        rootCommand.Subcommands.Add(CreateStudy.Create(serviceProvider.GetRequiredService<StudyService>()));
+        rootCommand.Subcommands.Add(GetAllStudies.Create(serviceProvider.GetRequiredService<StudyService>()));
+        rootCommand.Subcommands.Add(DeleteStudy.Create(serviceProvider.GetRequiredService<StudyService>()));
+        rootCommand.Subcommands.Add(ModifyStudy.Create(serviceProvider.GetRequiredService<StudyService>()));
+
+
+
+        return rootCommand.Parse(args).Invoke();
     }
 
     private static void ConfigureServices(IServiceCollection services)
