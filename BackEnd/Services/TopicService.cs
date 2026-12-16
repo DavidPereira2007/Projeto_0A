@@ -61,4 +61,14 @@ public class TopicService
         }
         
     }
+
+    public List<Topic> GetTopics(Study study)
+    {
+        return _repository.GetAllTopics(study);
+    }
+
+    public Topic? GetTopic(Study study,string TopicName)
+    {
+        return _repository.GetTopic(study, TopicName);
+    }
 }

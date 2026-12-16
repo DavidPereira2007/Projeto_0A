@@ -12,7 +12,7 @@ public static class GetAllStudies
     // Construct command
     public static Command Create(StudyService studyService)
     {
-        var command = new Command("getstudies", "get all studies")
+        var command = new Command("studylist", "get all studies")
         {
           Arguments = {}  
         };
@@ -28,6 +28,7 @@ public static class GetAllStudies
                 Console.WriteLine($"Description: {study.Description}");
                 Console.WriteLine($"StudyTime: {study.StudyTime}");
                 Console.WriteLine($"Study ID: {study.Id}");
+                Console.WriteLine();
             }
 
             return 0; 

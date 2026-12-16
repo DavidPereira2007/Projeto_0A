@@ -26,7 +26,7 @@ public static class ModifyStudy
     // Construct command
     public static Command Create(StudyService studyService)
     {
-        var command = new Command("modify", "Modify the Study, write default so as not to change the value")
+        var command = new Command("studyedit", "Modify the Study, write default so as not to change the value")
         {
           Arguments = {StudynameArgument, NameArgument, DescriptionArgument}  
         };
@@ -48,7 +48,7 @@ public static class ModifyStudy
             if (OldStudy != null)
             {
                 studyService.Modify_Study(OldStudy, study);
-                Console.WriteLine("Study Modified");
+                Console.WriteLine($"{Studyname} modified for Name: {name} and Description: {description}");
             }
 
             return 0; 

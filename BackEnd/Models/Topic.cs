@@ -3,8 +3,8 @@
 
 public class Topic
 {
-    public Guid Id { get; private set; } = Guid.NewGuid();
+    public Guid Id { get; init; } = Guid.NewGuid();
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
-    public DateTime StudyTime { get; private set; } = DateTime.UtcNow;
+    public DateTime StudyTime { get; init; } = DateTime.UtcNow;
 }

@@ -21,7 +21,7 @@ public static class CreateStudy
     // Construct command
     public static Command Create(StudyService studyService)
     {
-        var command = new Command("create", "Create a new study")
+        var command = new Command("studyadd", "Create a new study")
         {
           Arguments = {NameArgument, DescriptionArgument}  
         };
@@ -39,6 +39,8 @@ public static class CreateStudy
             };
 
             studyService.Create_Study(study);
+
+            Console.WriteLine($"{name} Created");
             return 0; 
         });
         

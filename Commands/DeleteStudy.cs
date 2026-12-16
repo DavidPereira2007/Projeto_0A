@@ -16,7 +16,7 @@ public static class DeleteStudy
     // Construct command
     public static Command Create(StudyService studyService)
     {
-        var command = new Command("delete", "delete a study")
+        var command = new Command("studydel", "delete a study")
         {
           Arguments = {NameArgument}  
         };

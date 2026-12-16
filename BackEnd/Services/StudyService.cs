@@ -69,6 +69,7 @@ public class StudyService
             {
                 // existe, pode modificar
                 // Call Repository
+                Console.WriteLine(newStudy.Description);
                  _repository.ModifyStudy(studyname, newStudy);
             }
         }

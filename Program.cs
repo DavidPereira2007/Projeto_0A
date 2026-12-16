@@ -23,6 +23,18 @@ internal static class Program
         rootCommand.Subcommands.Add(GetAllStudies.Create(serviceProvider.GetRequiredService<StudyService>()));
         rootCommand.Subcommands.Add(DeleteStudy.Create(serviceProvider.GetRequiredService<StudyService>()));
         rootCommand.Subcommands.Add(ModifyStudy.Create(serviceProvider.GetRequiredService<StudyService>()));
+        rootCommand.Subcommands.Add(CreateTopic.Create(
+            serviceProvider.GetRequiredService<StudyService>(),
+            serviceProvider.GetRequiredService<TopicService>()));
+        rootCommand.Subcommands.Add(GetAllTopics.Create(
+            serviceProvider.GetRequiredService<StudyService>(),
+            serviceProvider.GetRequiredService<TopicService>()));
+        rootCommand.Subcommands.Add(DeleteTopic.Create(
+            serviceProvider.GetRequiredService<StudyService>(),
+            serviceProvider.GetRequiredService<TopicService>()));
+        rootCommand.Subcommands.Add(ModifyTopic.Create(
+            serviceProvider.GetRequiredService<StudyService>(),
+            serviceProvider.GetRequiredService<TopicService>()));
 
 
 

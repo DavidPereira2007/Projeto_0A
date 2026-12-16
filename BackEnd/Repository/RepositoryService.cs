@@ -57,20 +57,60 @@ public class RepositoryService
         
     }
 
-    public void ModifyStudy(Study oldStudy, Study newStudy)
+    public Topic? GetTopic(Study study,string TopicName)
     {
         var user = _repository.LoadData();
         if (user != null)
         {
-            // Modify oldStudy with Name and desc from the newstudy
-            oldStudy.Name = newStudy.Name;
-            oldStudy.Description = newStudy.Description;
-        
-            _repository.SaveData(user); // Save the updated user data back to the repository
-                
+            Study? existingStudy = user.StudyList.FirstOrDefault(existingStudy => existingStudy.Name == study.Name);
+            if (existingStudy != null)
+            {
+                Topic? existingTopic = existingStudy.TopicList.FirstOrDefault(existingTopic => existingTopic.Name == TopicName);
+                if (existingTopic != null)
+                {
+                    return existingTopic;
+                }
+            }
         }
+
+        return null;
         
     }
+
+    /*
+    Tive um problema para identificar um problema ao modificar um study, a maior dificuldade foi justamente achar esse problema
+    o que já me fez perceber que preciso aprender a usar Logs,Debugger, entre outros para ir além de apenas Console.Write
+    o que provavelmente teria me ajudado a achar o problema de forma mais rapida 
+
+    Ao identificar o problema pude resolver ele de forma bem simples, então nesse caso identificar ele foi mais dificil do que resolver
+    
+    */
+    public Study? ModifyStudy(Study oldStudy, Study newStudy)
+    {
+        var user = _repository.LoadData();
+        if (user == null)
+        {
+            return null;
+        }
+
+        // Busca pelo ID, garantindo que funcione mesmo com instâncias diferentes na memória
+        int index = user.StudyList.FindIndex(s => s.Id == oldStudy.Id);
+        Console.WriteLine(oldStudy.Id);
+        
+        if (index != -1)
+        {
+            //newStudy.Id = oldStudy.Id; 
+
+            user.StudyList[index] = newStudy;
+            _repository.SaveData(user);
+
+            Console.WriteLine($"Study: {user.StudyList[index].Description}");
+            return newStudy;
+        }
+
+        return null;
+    }
+
 
     // TOPICS METHODS
     public void CreateTopic(Study study, Topic topic)
@@ -78,7 +118,8 @@ public class RepositoryService
         var user = _repository.LoadData();
         if (user != null)
         {
-            var existingStudy = user.StudyList.FirstOrDefault(existingStudy => existingStudy.Id == study.Id);
+            var existingStudy = user.StudyList.FirstOrDefault(existingStudy =>
+                existingStudy.Id == study.Id || existingStudy.Name == study.Name);
             if (existingStudy != null)
             {
                 existingStudy.TopicList.Add(topic); // Add the new topic to the specified study's topic list
@@ -92,10 +133,12 @@ public class RepositoryService
         var user = _repository.LoadData();
         if (user != null)
         {
-            var existingStudy = user.StudyList.FirstOrDefault(existingStudy => existingStudy.Id == study.Id);
+            var existingStudy = user.StudyList.FirstOrDefault(existingStudy =>
+                existingStudy.Id == study.Id || existingStudy.Name == study.Name);
             if (existingStudy != null)
             {
-                existingStudy.TopicList.RemoveAll(existingTopic => existingTopic.Id == topic.Id);
+                existingStudy.TopicList.RemoveAll(existingTopic =>
+                    existingTopic.Id == topic.Id || existingTopic.Name == topic.Name);
                 _repository.SaveData(user); // Save the updated user data back to the repository
             }
         }
@@ -106,7 +149,8 @@ public class RepositoryService
         var user = _repository.LoadData();
         if (user != null)
         {
-            var existingStudy = user.StudyList.FirstOrDefault(existingStudy => existingStudy.Id == study.Id);
+            var existingStudy = user.StudyList.FirstOrDefault(existingStudy =>
+                existingStudy.Id == study.Id || existingStudy.Name == study.Name);
             if (existingStudy != null)
             {
                 return existingStudy.TopicList; // Return the topic list of the specified study
@@ -120,10 +164,12 @@ public class RepositoryService
         var user = _repository.LoadData();
         if (user != null)
         {
-            var existingStudy = user.StudyList.FirstOrDefault(existingStudy => existingStudy.Id == study.Id);
+            var existingStudy = user.StudyList.FirstOrDefault(existingStudy =>
+                existingStudy.Id == study.Id || existingStudy.Name == study.Name);
             if (existingStudy != null)
             {
-                int index = existingStudy.TopicList.FindIndex(existingTopic => existingTopic.Id == oldTopic.Id);
+                int index = existingStudy.TopicList.FindIndex(existingTopic =>
+                    existingTopic.Id == oldTopic.Id || existingTopic.Name == oldTopic.Name);
                 if (index != -1)
                 {
                     existingStudy.TopicList[index] = newTopic; // Replace the old topic with the new topic in the specified study's topic list
